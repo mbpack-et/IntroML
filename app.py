@@ -118,4 +118,4 @@ if st.button("Predict", type="primary", width="stretch"):
     st.success(f"### Predicted absences: {prediction:.1f} classes")
     st.caption("For comparison, the average in the data is 3.7 and the median is 2. "
                "This is a rough estimate: the typical error is about 3 classes (test MAE 3.06), "
-               "so it should not be used to make decisions about a student.")
+               )
