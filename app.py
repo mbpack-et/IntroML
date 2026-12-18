@@ -7,6 +7,261 @@ from features import CATEGORIES, prepare
 st.set_page_config(page_title="Student Absences Predictor", page_icon="🎓", layout="wide")
 
 
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #07152f;
+    --blue: #2f7cf6;
+    --cyan: #69d6ff;
+    --ink: #dceaff;
+    --muted: #91a7c9;
+    --glass: rgba(12, 35, 78, 0.72);
+}
+
+html, body, [class*="css"] {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(circle at 78% 8%, rgba(47, 124, 246, 0.32), transparent 22rem),
+        radial-gradient(circle at 12% 84%, rgba(37, 194, 224, 0.12), transparent 24rem),
+        linear-gradient(135deg, #050d20 0%, #091938 58%, #0b2248 100%);
+}
+
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(127, 181, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127, 181, 255, 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 1180px;
+    padding-top: 2.2rem;
+    padding-bottom: 3.5rem;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(145, 190, 255, 0.16);
+    border-radius: 24px;
+    padding: 30px 34px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(18, 52, 105, 0.88), rgba(9, 27, 61, 0.62));
+    box-shadow: 0 24px 70px rgba(2, 11, 30, 0.38);
+    backdrop-filter: blur(18px);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -110px;
+    top: -160px;
+    border-radius: 50%;
+    background: rgba(89, 174, 255, 0.18);
+    filter: blur(10px);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #9bcaff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #58d7ff;
+    box-shadow: 0 0 18px #58d7ff;
+}
+
+.hero h1 {
+    margin: 8px 0 8px;
+    color: #f4f8ff;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 0;
+    color: #a9bcda;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+[data-testid="stTabs"] {
+    border: 1px solid rgba(145, 190, 255, 0.13);
+    border-radius: 20px;
+    padding: 8px 14px 16px;
+    background: rgba(7, 24, 55, 0.58);
+    box-shadow: 0 18px 50px rgba(1, 8, 24, 0.22);
+    backdrop-filter: blur(16px);
+}
+
+[data-baseweb="tab-list"] {
+    gap: 6px;
+    background: rgba(2, 12, 32, 0.42);
+    border-radius: 14px;
+    padding: 5px;
+}
+
+[data-baseweb="tab"] {
+    height: 46px;
+    color: #94a9ca;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+[aria-selected="true"][data-baseweb="tab"] {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(47, 124, 246, 0.85), rgba(61, 159, 235, 0.45));
+    box-shadow: 0 8px 24px rgba(35, 109, 210, 0.22);
+}
+
+[data-testid="stTabContent"] {
+    padding: 18px 8px 2px;
+}
+
+[data-testid="stWidgetLabel"] p {
+    color: #bfd0ea;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+[data-baseweb="select"] > div,
+[data-baseweb="base-input"] {
+    background: rgba(11, 38, 82, 0.72) !important;
+    border-color: rgba(139, 184, 245, 0.16) !important;
+    border-radius: 11px !important;
+    color: #edf5ff !important;
+}
+
+[data-baseweb="select"] span,
+[data-baseweb="base-input"] input {
+    color: #edf5ff !important;
+}
+
+div[data-testid="stSlider"] [data-baseweb="slider"] div[data-testid="stThumbValue"] {
+    color: #dfeeff;
+}
+
+.stSlider [role="slider"] {
+    background: #77baff !important;
+    box-shadow: 0 0 16px rgba(119, 186, 255, 0.55) !important;
+}
+
+.stSlider [data-testid="stMarkdownContainer"] p {
+    color: #91a7c9;
+}
+
+div[data-testid="stButton"] > button {
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(150, 196, 255, 0.14);
+    color: #dfeaff;
+    background: rgba(20, 54, 105, 0.72);
+    font-weight: 800;
+    transition: 180ms ease;
+}
+
+div[data-testid="stButton"] > button:hover {
+    border-color: rgba(126, 193, 255, 0.44);
+    background: rgba(31, 78, 145, 0.82);
+    transform: translateY(-1px);
+}
+
+div[data-testid="stButton"] > button[kind="primary"] {
+    border: none;
+    background: linear-gradient(135deg, #397ef5 0%, #62b8ee 100%);
+    color: white;
+    box-shadow: 0 14px 34px rgba(47, 124, 246, 0.30);
+}
+
+div[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #4b8cff 0%, #72c8f5 100%);
+    box-shadow: 0 18px 40px rgba(47, 124, 246, 0.38);
+}
+
+.result-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 22px;
+    border: 1px solid rgba(137, 201, 255, 0.20);
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin: 18px 0 8px;
+    background: linear-gradient(135deg, rgba(31, 94, 173, 0.40), rgba(8, 31, 70, 0.82));
+    box-shadow: 0 20px 55px rgba(3, 15, 38, 0.30);
+    backdrop-filter: blur(18px);
+}
+
+.result-number {
+    min-width: 118px;
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    text-align: center;
+}
+
+.result-number span {
+    display: block;
+    color: #9cc9ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.result-copy strong {
+    display: block;
+    color: #edf5ff;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.result-copy p {
+    margin: 0;
+    color: #9fb2cf;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: #7f96b8;
+}
+
+hr {
+    border-color: rgba(141, 183, 239, 0.10);
+}
+</style>
+""", unsafe_allow_html=True)
+
+
 @st.cache_resource
 def load_model():
     return joblib.load("model.joblib")  # trained once in train.py, never retrained here
@@ -47,13 +302,18 @@ EDU = {0: "None", 1: "Primary (4th grade)", 2: "5th–9th grade", 3: "Secondary"
 JOB = {"at_home": "At home", "health": "Health care", "other": "Other",
        "services": "Civil services", "teacher": "Teacher"}
 
-st.title("🎓 Student Absences Predictor")
-st.write("This app predicts how many classes a student will miss during the school year. "
-         "The model (SVR) was trained on 649 students from the UCI Student Performance dataset.")
+st.markdown("""
+<section class="hero">
+  <div class="eyebrow"><span class="eyebrow-dot"></span>Predictive model</div>
+  <h1>Student Absences</h1>
+  <p>Estimate how many classes a student may miss during the school year.
+  The SVR model was trained on 649 students from the UCI Student Performance dataset.</p>
+</section>
+""", unsafe_allow_html=True)
 
 left, right = st.columns(2)
-left.button("Load example 1: low absences", on_click=fill, args=(EXAMPLE_LOW,), width="stretch")
-right.button("Load example 2: high absences", on_click=fill, args=(EXAMPLE_HIGH,), width="stretch")
+left.button("Example · Low absences", on_click=fill, args=(EXAMPLE_LOW,), width="stretch")
+right.button("Example · High absences", on_click=fill, args=(EXAMPLE_HIGH,), width="stretch")
 
 values = {}
 student, lifestyle, family = st.tabs(["Student and school", "Lifestyle", "Family and support"])
@@ -113,9 +373,19 @@ with family:
         values["paid"] = pick("Extra paid classes", "paid", ["yes", "no"], YES_NO)
         values["nursery"] = pick("Attended nursery school", "nursery", ["yes", "no"], YES_NO)
 
-if st.button("Predict", type="primary", width="stretch"):
+if st.button("Predict absences", type="primary", width="stretch"):
     prediction = max(0.0, load_model().predict(prepare(pd.DataFrame([values])))[0])
-    st.success(f"### Predicted absences: {prediction:.1f} classes")
-    st.caption("For comparison, the average in the data is 3.7 and the median is 2. "
-               "This is a rough estimate: the typical error is about 3 classes (test MAE 3.06), "
-               )
+    st.session_state["prediction"] = prediction
+
+prediction = st.session_state.get("prediction")
+if prediction is not None:
+    st.markdown(f"""
+    <div class="result-card">
+      <div class="result-number">{prediction:.1f}<span>classes</span></div>
+      <div class="result-copy">
+        <strong>Predicted absences</strong>
+        <p>Average in the dataset: 3.7 classes · Median: 2 classes.<br>
+        Rough estimate · Typical test error: about 3 classes (MAE 3.06).</p>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
